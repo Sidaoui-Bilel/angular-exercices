@@ -1,0 +1,21 @@
+<nz-layout class="app-layout">
+  <nz-header>
+    <div class="logo">
+      <a>
+        <h1>TUTORIAL</h1>
+      </a>
+    </div>
+    <ul nz-menu class="top-nav" nzTheme="dark" nzMode="horizontal">
+      <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/welcome">Home</li>
+      <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/tutorials">
+        Tutorials
+      </li>
+    </ul>
+    <app-avatar />
+  </nz-header>
+  <nz-content>
+    <div class="inner-content">
+      <router-outlet></router-outlet>
+    </div>
+  </nz-content>
+</nz-layout>

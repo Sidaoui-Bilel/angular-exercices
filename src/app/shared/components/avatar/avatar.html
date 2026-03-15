@@ -1,0 +1,45 @@
+@let _user = user();
+
+<nz-avatar
+  nzSize="large"
+  nzIcon="user"
+  nz-dropdown
+  nzTrigger="click"
+  [nzDropdownMenu]="menu"
+></nz-avatar>
+
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <ul nz-menu>
+    <div class="flex gap-2 items-center px-3">
+      <nz-icon nzType="user" nzTheme="outline" class="text-primary" />
+      <span>{{ _user.firstName + ' ' + _user.lastName }}</span>
+    </div>
+    <div class="flex gap-2 items-center px-3">
+      <nz-icon nzType="mail" nzTheme="twotone" />
+      <span>{{ _user.email }}</span>
+    </div>
+    <li nz-menu-divider></li>
+    <li nz-menu-divider></li>
+    <li nz-menu-item nzDisabled>disabled menu item</li>
+    <li nz-submenu nzTitle="sub menu">
+      <ul>
+        <li nz-menu-item>3rd menu item</li>
+        <li nz-menu-item>4th menu item</li>
+      </ul>
+    </li>
+    <li nz-submenu nzDisabled nzTitle="disabled sub menu">
+      <ul>
+        <li nz-menu-item>3rd menu item</li>
+        <li nz-menu-item>4th menu item</li>
+      </ul>
+    </li>
+    <li
+      nz-menu-item
+      (click)="logout.emit($event)"
+      (keydown.enter)="logout.emit($event)"
+      tabindex="0"
+    >
+      Log out
+    </li>
+  </ul>
+</nz-dropdown-menu>
