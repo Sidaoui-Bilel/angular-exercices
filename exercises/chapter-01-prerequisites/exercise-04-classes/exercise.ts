@@ -37,9 +37,31 @@ interface Holding {
 
 class Portfolio {
   // Your code here
-
+  name: string;
+  holdings: Holding[];
+  constructor(name: string) {
+    this.name = name;
+    this.holdings = [];
+  }
+  addHolding(symbol: string, shares: number, price: number): void {
+    this.holdings.push({ symbol, shares, purchasePrice: price });
+  }
+  removeHolding(symbol: string): void {
+    const index = this.holdings.findIndex((h) => h.symbol === symbol);
+    if (index !== -1) {
+      this.holdings.splice(index, 1);
+    }
+  }
+  getTotalValue(): number {
+    return this.holdings.reduce(
+      (total, holding) => total + holding.shares * holding.purchasePrice,
+      0,
+    );
+  }
+  getHoldingCount(): number {
+    return this.holdings.length;
+  }
 }
 
-
 // DO NOT MODIFY BELOW THIS LINE - Used for testing
-export { Portfolio, Holding };
+export { Holding, Portfolio };

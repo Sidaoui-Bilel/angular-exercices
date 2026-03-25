@@ -17,9 +17,8 @@ interface Stock {
 
 function calculateProfit(buyPrice: number, sellPrice: number, shares: number): number {
   // Your code here
-
+  return (sellPrice - buyPrice) * shares;
 }
-
 
 // TODO 2: Implement formatCurrency
 // Parameters: amount (number), currency (string, optional, default "USD")
@@ -30,9 +29,8 @@ function calculateProfit(buyPrice: number, sellPrice: number, shares: number): n
 function formatCurrency(amount: number, currency: string = 'USD'): string {
   // Your code here
   // Hint: use amount.toFixed(2) to get 2 decimal places
-
+  return `${currency} ${amount.toFixed(2)}`;
 }
-
 
 // TODO 3: Implement calculatePortfolioValue
 // Parameters: stocks (array of Stock objects)
@@ -43,9 +41,8 @@ function formatCurrency(amount: number, currency: string = 'USD'): string {
 function calculatePortfolioValue(stocks: Stock[]): number {
   // Your code here
   // Hint: use a loop or reduce
-
+  return stocks.reduce((total, stock) => total + stock.price, 0);
 }
-
 
 // TODO 4: Implement isStockProfitable
 // Parameters: stock (Stock object)
@@ -53,9 +50,8 @@ function calculatePortfolioValue(stocks: Stock[]): number {
 
 function isStockProfitable(stock: Stock): boolean {
   // Your code here
-
+  return stock.change > 0;
 }
 
-
 // DO NOT MODIFY BELOW THIS LINE - Used for testing
-export { calculateProfit, formatCurrency, calculatePortfolioValue, isStockProfitable, Stock };
+export { calculatePortfolioValue, calculateProfit, formatCurrency, isStockProfitable, Stock };
