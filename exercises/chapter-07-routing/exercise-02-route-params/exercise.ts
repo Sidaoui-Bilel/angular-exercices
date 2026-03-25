@@ -4,7 +4,7 @@
  * Read route parameters in a component.
  */
 
-import { Component, input, inject, signal, OnInit } from '@angular/core';
+import { Component, input, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 // Mock stock data
@@ -33,12 +33,26 @@ const STOCKS: Record<string, { name: string; price: number; change: number }> = 
 
       <!-- TODO: Use @if to check if stock exists -->
       <!-- Show stock info or "Stock not found" message -->
-
-      <p>Symbol from route: {{ symbol() }}</p>
-
-      <!-- TODO: Add back link -->
-      <!-- <a routerLink="/stocks">Back to Stocks</a> -->
-
+      @let stockDataValue = stockData();
+      @if (stockDataValue) {
+        <p>Symbol from route: {{ symbol() }}</p>
+        <div class="stock-info">
+          <h2>{{ stockDataValue.name }}</h2>
+          <p class="price">Price: {{ stockDataValue.price.toFixed(2) }}</p>
+          <p
+            class="change"
+            [class.positive]="stockDataValue.change >= 0"
+            [class.negative]="stockDataValue.change < 0"
+          >
+            Change: {{ stockDataValue.change >= 0 ? '+' : ''
+            }}{{ stockDataValue.change.toFixed(2) }}
+          </p>
+        </div>
+        <!-- TODO: Add back link -->
+        <a routerLink="/stocks">Back to Stocks</a>
+      } @else {
+        <p class="not-found">Stock not found</p>
+      }
     </div>
   `,
   styles: [
@@ -79,10 +93,7 @@ const STOCKS: Record<string, { name: string; price: number; change: number }> = 
 })
 export class StockDetailComponent implements OnInit {
   // TODO: Define signal-based input for route parameter
-  // symbol = input.required<string>();
-
-  // Temporary placeholder - replace with input()
-  symbol = signal('');
+  symbol = input.required<string>();
 
   // Signal to hold the stock data
   stockData = signal<{ name: string; price: number; change: number } | null>(null);
@@ -90,6 +101,12 @@ export class StockDetailComponent implements OnInit {
   ngOnInit() {
     // TODO: Look up stock data based on symbol
     // this.stockData.set(STOCKS[this.symbol()] || null);
+    const stock = STOCKS[this.symbol()];
+    if (stock) {
+      this.stockData.set(stock);
+    } else {
+      this.stockData.set(null);
+    }
   }
 
   // Helper to check if stock exists

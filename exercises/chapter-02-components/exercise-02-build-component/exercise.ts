@@ -25,16 +25,18 @@ import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-price-display',
+  standalone: true,
   template: `
     <!-- TODO: Display the formatted price -->
     <!-- Hint: Use {{ getFormattedPrice() }} -->
+    {{ getFormattedPrice() }}
   `,
 })
 export class PriceDisplayComponent {
   // TODO: Define inputs using signal-based syntax
-  // price = input.required<number>();
-  // currency = input<string>('USD');
-  // showSign = input<boolean>(true);
+  price = input.required<number>();
+  currency = input<string>('USD');
+  showSign = input<boolean>(true);
 
   // TODO: Implement getFormattedPrice() method
   // Should return formatted price string based on inputs
@@ -45,6 +47,14 @@ export class PriceDisplayComponent {
 
   getFormattedPrice(): string {
     // Your code here
-    return '';
+    const absPrice = Math.abs(this.price()).toFixed(2);
+    const isUSD = this.currency() === 'USD';
+    const symbol = isUSD ? '$' : `${this.currency()} `;
+
+    if (this.showSign()) {
+      const sign = this.price() >= 0 ? '+' : '-';
+      return `${sign}${symbol}${absPrice}`;
+    }
+    return `${symbol}${absPrice}`;
   }
 }

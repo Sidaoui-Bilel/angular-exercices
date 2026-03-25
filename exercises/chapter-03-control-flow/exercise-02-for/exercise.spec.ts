@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { StockListComponent, Stock } from './exercise';
-import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { inputBinding } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { Stock, StockListComponent } from './exercise';
 
 describe('Exercise 2: @for Directive - StockList', () => {
   let component: StockListComponent;
@@ -17,7 +18,9 @@ describe('Exercise 2: @for Directive - StockList', () => {
       imports: [StockListComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(StockListComponent);
+    fixture = TestBed.createComponent(StockListComponent, {
+      bindings: [inputBinding('stocks', () => mockStocks)],
+    });
     component = fixture.componentInstance;
   });
 

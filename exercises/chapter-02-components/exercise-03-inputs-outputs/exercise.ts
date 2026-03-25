@@ -24,49 +24,32 @@ export interface Stock {
       3. Add a "Select" button with (click) that calls onSelect()
       4. Add a "Remove" button with (click) that calls onRemove()
     -->
-    <div class="stock-item">
+    <div class="stock-item" [class.selected]="isSelected()">
       <!-- Your template here -->
+      <button (click)="onSelect()">Select</button>
+      <button (click)="onRemove()">Remove</button>
     </div>
   `,
-  styles: [
-    `
-      .stock-item {
-        padding: 12px;
-        border: 1px solid #ddd;
-        margin: 4px 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .selected {
-        background-color: #e3f2fd;
-        border-color: #2196f3;
-      }
-      button {
-        margin-left: 8px;
-        padding: 4px 8px;
-      }
-    `,
-  ],
 })
 export class StockListItemComponent {
   // TODO: Define inputs
-  // stock = input.required<Stock>();
-  // isSelected = input<boolean>(false);
+  stock = input.required<Stock>();
+  isSelected = input<boolean>(false);
 
   // TODO: Define outputs
-  // selected = output<Stock>();
-  // removed = output<string>();
+  selected = output<Stock>();
+  removed = output<string>();
 
   // TODO: Implement onSelect method
   // Should emit the stock via 'selected' output
   onSelect(): void {
-    // Your code here
+    this.selected.emit(this.stock());
   }
 
   // TODO: Implement onRemove method
   // Should emit the stock symbol via 'removed' output
   onRemove(): void {
     // Your code here
+    this.removed.emit(this.stock().symbol);
   }
 }

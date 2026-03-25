@@ -1,6 +1,6 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { StockListItemComponent, Stock } from './exercise';
-import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Stock, StockListItemComponent } from './exercise';
 
 describe('Exercise 3: Inputs & Outputs - StockListItem', () => {
   let component: StockListItemComponent;
@@ -24,7 +24,7 @@ describe('Exercise 3: Inputs & Outputs - StockListItem', () => {
 
   describe('Inputs', () => {
     it('should have stock input', () => {
-      expect((component as any).stock).toBeDefined();
+      expect(component.stock).toBeDefined();
     });
 
     it('should have isSelected input with default false', () => {
@@ -47,11 +47,11 @@ describe('Exercise 3: Inputs & Outputs - StockListItem', () => {
     });
 
     it('should have selected output', () => {
-      expect((component as any).selected).toBeDefined();
+      expect(component.selected).toBeDefined();
     });
 
     it('should have removed output', () => {
-      expect((component as any).removed).toBeDefined();
+      expect(component.removed).toBeDefined();
     });
 
     it('should emit stock on select', () => {
@@ -91,16 +91,16 @@ describe('Exercise 3: Inputs & Outputs - StockListItem', () => {
 
     it('should have Select button', () => {
       const buttons = fixture.nativeElement.querySelectorAll('button');
-      const selectButton = Array.from(buttons).find((b: any) =>
-        b.textContent.toLowerCase().includes('select')
+      const selectButton = Array.from(buttons).find((b) =>
+        b.textContent.toLowerCase().includes('select'),
       );
       expect(selectButton).toBeDefined();
     });
 
     it('should have Remove button', () => {
       const buttons = fixture.nativeElement.querySelectorAll('button');
-      const removeButton = Array.from(buttons).find((b: any) =>
-        b.textContent.toLowerCase().includes('remove')
+      const removeButton = Array.from(buttons).find((b) =>
+        b.textContent.toLowerCase().includes('remove'),
       );
       expect(removeButton).toBeDefined();
     });

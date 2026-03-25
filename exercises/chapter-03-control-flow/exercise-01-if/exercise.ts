@@ -18,14 +18,16 @@ import { Component, input } from '@angular/core';
         2. change < 0: Show "Losing" with class="losing"
         3. change === 0: Show "Unchanged" with class="unchanged"
       -->
+      @let changeVaulue = change();
       <span class="status">
         <!-- BUG: The syntax below is wrong. Fix it using @if / @else if / @else -->
-        *ngIf="change() > 0"
+        @if (changeVaulue > 0) {
           <span class="gaining">Gaining</span>
-        *ngIf="change() < 0"
+        } @else if (changeVaulue < 0) {
           <span class="losing">Losing</span>
-        *ngIf="change() === 0"
+        } @else {
           <span class="unchanged">Unchanged</span>
+        }
       </span>
 
       <!-- TODO: Add conditional message -->
@@ -34,7 +36,11 @@ import { Component, input } from '@angular/core';
         - If change < -5: Show <p class="alert cold">Consider selling</p>
         - Otherwise: Show nothing
       -->
-
+      @if (change() > 5) {
+        <p class="alert hot">Hot stock!</p>
+      } @else if (change() < -5) {
+        <p class="alert cold">Consider selling</p>
+      }
     </div>
   `,
   styles: [

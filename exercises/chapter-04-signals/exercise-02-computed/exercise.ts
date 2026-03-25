@@ -4,7 +4,7 @@
  * Create computed signals for portfolio calculations.
  */
 
-import { Component, signal, computed } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 
 export interface Holding {
   symbol: string;
@@ -88,21 +88,27 @@ export class PortfolioSummaryComponent {
   // Sum of (shares * currentPrice) for all holdings
   totalValue = computed(() => {
     // Your code here
-    return 0;
+    return this.holdings().reduce(
+      (total, holding) => total + holding.shares * holding.currentPrice,
+      0,
+    );
   });
 
   // TODO: Create computed signal for totalCost
   // Sum of (shares * purchasePrice) for all holdings
   totalCost = computed(() => {
     // Your code here
-    return 0;
+    return this.holdings().reduce(
+      (total, holding) => total + holding.shares * holding.purchasePrice,
+      0,
+    );
   });
 
   // TODO: Create computed signal for totalProfit
   // totalValue - totalCost
   totalProfit = computed(() => {
     // Your code here
-    return 0;
+    return this.totalValue() - this.totalCost();
   });
 
   // TODO: Create computed signal for profitPercent
@@ -110,14 +116,14 @@ export class PortfolioSummaryComponent {
   // Handle division by zero (return 0 if totalCost is 0)
   profitPercent = computed(() => {
     // Your code here
-    return 0;
+    return this.totalCost() === 0 ? 0 : (this.totalProfit() / this.totalCost()) * 100;
   });
 
   // TODO: Create computed signal for isProfit
   // true if totalProfit > 0
   isProfit = computed(() => {
     // Your code here
-    return false;
+    return this.totalProfit() > 0;
   });
 
   // Helper method to add a holding (for testing)
@@ -128,7 +134,7 @@ export class PortfolioSummaryComponent {
   // Helper method to update a holding's current price
   updatePrice(symbol: string, newPrice: number): void {
     this.holdings.update((holdings) =>
-      holdings.map((h) => (h.symbol === symbol ? { ...h, currentPrice: newPrice } : h))
+      holdings.map((h) => (h.symbol === symbol ? { ...h, currentPrice: newPrice } : h)),
     );
   }
 }

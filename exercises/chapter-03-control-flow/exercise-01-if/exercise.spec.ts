@@ -1,22 +1,20 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { StockStatusComponent } from './exercise';
-import { TestBed, ComponentFixture } from '@angular/core/testing';
 
 describe('Exercise 1: @if Directive - StockStatus', () => {
-  let component: StockStatusComponent;
   let fixture: ComponentFixture<StockStatusComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [StockStatusComponent],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(StockStatusComponent);
-    component = fixture.componentInstance;
   });
 
   describe('Basic status display', () => {
     it('should show "Gaining" for positive change', () => {
+      fixture = TestBed.createComponent(StockStatusComponent);
+
       fixture.componentRef.setInput('symbol', 'AAPL');
       fixture.componentRef.setInput('change', 2.5);
       fixture.detectChanges();

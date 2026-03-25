@@ -45,32 +45,37 @@ import { Component, signal } from '@angular/core';
 })
 export class StockCounterComponent {
   // TODO: Create a 'price' signal with initial value 100
-
+  price = signal(100);
 
   // TODO: Create a 'quantity' signal with initial value 1
-
+  quantity = signal(1);
 
   // TODO: Implement incrementQuantity()
   // Should add 1 to the quantity
   incrementQuantity(): void {
     // Your code here
+    this.quantity.update((x) => x + 1);
   }
 
   // TODO: Implement decrementQuantity()
   // Should subtract 1 from quantity, but not go below 0
   decrementQuantity(): void {
     // Your code here
+    this.quantity.update((x) => Math.max(0, x - 1));
   }
 
   // TODO: Implement setPrice()
   // Should set the price to the new value
   setPrice(newPrice: number): void {
     // Your code here
+    this.price.set(newPrice);
   }
 
   // TODO: Implement reset()
   // Should reset price to 100 and quantity to 1
   reset(): void {
     // Your code here
+    this.price.set(100);
+    this.quantity.set(1);
   }
 }

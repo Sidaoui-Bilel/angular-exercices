@@ -4,7 +4,7 @@
  * Create a trend indicator using @switch.
  */
 
-import { Component, input, computed } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 export type Trend = 'up' | 'down' | 'stable';
 
@@ -23,13 +23,38 @@ export type Trend = 'up' | 'down' | 'stable';
       -->
 
       <!-- FIX THIS - Currently using wrong syntax -->
-      <span class="icon">
-        {{ trend() === 'up' ? '↑' : trend() === 'down' ? '↓' : '?' }}
-      </span>
+      @switch (trend()) {
+        @case ('up') {
+          <span class="icon up">↑</span>
+        }
+        @case ('down') {
+          <span class="icon down">↓</span>
+        }
+        @case ('stable') {
+          <span class="icon stable">―</span>
+        }
+        @default {
+          <span class="icon unknown">?</span>
+        }
+      }
 
       <span class="label">
         <!-- TODO: Also use @switch here to show the trend label -->
         <!-- 'up' -> "Rising", 'down' -> "Falling", 'stable' -> "Stable", default -> "Unknown" -->
+        @switch (trend()) {
+          @case ('up') {
+            Rising
+          }
+          @case ('down') {
+            Falling
+          }
+          @case ('stable') {
+            Stable
+          }
+          @default {
+            Unknown
+          }
+        }
       </span>
     </div>
   `,

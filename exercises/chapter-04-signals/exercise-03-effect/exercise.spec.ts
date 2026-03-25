@@ -1,6 +1,6 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { PriceAlertComponent } from './exercise';
-import { TestBed, ComponentFixture, fakeAsync, tick } from '@angular/core/testing';
 
 describe('Exercise 3: effect() - PriceAlert', () => {
   let component: PriceAlertComponent;
@@ -115,7 +115,6 @@ describe('Exercise 3: effect() - PriceAlert', () => {
 
   describe('simulatePriceChange', () => {
     it('should change the price', () => {
-      const initialPrice = component.currentPrice();
       component.simulatePriceChange();
 
       // Price should be different (with very high probability)

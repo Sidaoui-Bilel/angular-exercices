@@ -28,9 +28,11 @@ export interface Stock {
       -->
 
       <!-- Current broken code - FIX THIS -->
-      <div *ngFor="let stock of stocks()">
+      @for (stock of stocks(); track stock.symbol) {
         {{ stock.symbol }}
-      </div>
+      } @empty {
+        <p class="empty-message">No stocks available</p>
+      }
 
       <!-- Expected output for each stock:
         <div class="stock-row odd/even">
@@ -40,7 +42,20 @@ export interface Stock {
           <span class="price">$178.52</span>
         </div>
       -->
-
+      @for (
+        stock of stocks();
+        track stock.symbol;
+        let i = $index;
+        let odd = $odd;
+        let even = $even
+      ) {
+        <div class="stock-row" [class.odd]="odd" [class.even]="even">
+          <span class="row-num">{{ i + 1 }}.</span>
+          <span class="symbol">{{ stock.symbol }}</span>
+          <span class="name">{{ stock.name }}</span>
+          <span class="price">{{ stock.price.toFixed(2) }}</span>
+        </div>
+      }
     </div>
   `,
   styles: [

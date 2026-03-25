@@ -4,7 +4,7 @@
  * Use effect() to react to signal changes.
  */
 
-import { Component, signal, computed, effect } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 
 export interface PriceRecord {
   price: number;
@@ -90,17 +90,29 @@ export class PriceAlertComponent {
     // TODO: Create an effect that logs price changes to priceHistory
     // Every time currentPrice changes, add a new PriceRecord to priceHistory
     // Hint: use priceHistory.update(history => [...history, newRecord])
-
+    effect(() => {
+      const newRecord: PriceRecord = {
+        price: this.currentPrice(),
+        timestamp: new Date(),
+      };
+      this.priceHistory.update((history) => [...history, newRecord]);
+    });
 
     // TODO: Create an effect that increments alertCount when price goes above threshold
     // Only increment when isAboveThreshold() is true AND it's a NEW alert
     // (not when it was already above threshold)
-
+    effect(() => {
+      if (this.isAboveThreshold()) {
+        this.alertCount.update((count) => count + 1);
+      }
+    });
 
     // TODO: Create an effect that "saves" the price to lastSavedPrice
     // This simulates saving to localStorage
     // Just set lastSavedPrice to the current price
-
+    effect(() => {
+      this.lastSavedPrice.set(this.currentPrice());
+    });
   }
 
   // Helper method to simulate price changes

@@ -8,13 +8,14 @@
  * Bug 3: The service method name is wrong
  */
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, Injectable } from '@angular/core';
 
 // ============ SERVICE ============
 
 // BUG 1: This service is missing the @Injectable decorator
 // Hint: Services need @Injectable({ providedIn: 'root' })
 
+@Injectable({ providedIn: 'root' })
 export class StockDataService {
   private stocks = [
     { symbol: 'AAPL', name: 'Apple Inc.', price: 178.52 },
@@ -70,8 +71,8 @@ export class StockDataService {
 })
 export class StockDashboardComponent {
   // BUG 2: inject() needs the service class, not a string
-  private stockService = inject('StockDataService');
+  private stockService = inject(StockDataService);
 
   // BUG 3: The method name is wrong (typo)
-  stocks = this.stockService.getStoks();
+  stocks = this.stockService.getAllStocks();
 }

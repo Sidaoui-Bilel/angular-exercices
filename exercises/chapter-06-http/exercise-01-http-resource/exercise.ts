@@ -7,8 +7,8 @@
  * and mock the HTTP calls in tests.
  */
 
-import { Component, signal } from '@angular/core';
 import { httpResource } from '@angular/common/http';
+import { Component } from '@angular/core';
 
 export interface Stock {
   symbol: string;
@@ -27,11 +27,9 @@ export interface Stock {
       <!-- Use @if with stocksResource.isLoading() -->
       <!-- Show: <div class="loading">Loading stocks...</div> -->
 
-
       <!-- TODO: Show error state -->
       <!-- Use @if with stocksResource.error() -->
       <!-- Show: <div class="error">Failed to load stocks</div> -->
-
 
       <!-- TODO: Show stocks when loaded -->
       <!-- Use @if with stocksResource.value() -->
@@ -41,7 +39,6 @@ export interface Stock {
           <!-- Your @for loop here -->
         </div>
       }
-
     </div>
   `,
   styles: [
@@ -93,11 +90,12 @@ export class StockQuoteComponent {
   // stocksResource = httpResource<Stock[]>({
   //   url: '/api/stocks'
   // });
+  stocksResource = httpResource<Stock[]>(() => ({ url: '/api/stocks', method: 'GET' }));
 
   // Placeholder - replace with actual httpResource
-  stocksResource = {
-    value: signal<Stock[] | undefined>(undefined),
-    isLoading: signal(false),
-    error: signal<Error | undefined>(undefined),
-  };
+  // stocksResource = {
+  //   value: signal<Stock[] | undefined>(undefined),
+  //   isLoading: signal(false),
+  //   error: signal<Error | undefined>(undefined),
+  // };
 }

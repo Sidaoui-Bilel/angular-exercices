@@ -10,21 +10,20 @@
  */
 
 // BUG 3: One of these imports is incorrect
+import { CurrencyPipe } from '@angular/common'; // <-- Check this import
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { CurrencyPipe } from '@angular/forms'; // <-- Check this import
 
 @Component({
   // BUG 1: Something is missing here for standalone components in Angular 21
   selector: 'app-stock-card',
-  template: `
-    <div class="stock-card">
-      <h3>{ symbol }</h3>  <!-- BUG 2: Interpolation syntax is wrong -->
-      <p class="price">{{ price | currency }}</p>
-      <p class="change" [class.positive]="change > 0" [class.negative]="change < 0">
-        {{ getFormattedChange() }}
-      </p>
-    </div>`,
+  template: ` <div class="stock-card">
+    <h3>{{ symbol }}</h3>
+    <!-- BUG 2: Interpolation syntax is wrong -->
+    <p class="price">{{ price | currency }}</p>
+    <p class="change" [class.positive]="change > 0" [class.negative]="change < 0">
+      {{ getFormattedChange() }}
+    </p>
+  </div>`,
   styles: [
     `
       .stock-card {
@@ -40,7 +39,7 @@ import { CurrencyPipe } from '@angular/forms'; // <-- Check this import
       }
     `,
   ],
-  imports: [CommonModule],
+  imports: [CurrencyPipe],
 })
 export class StockCardComponent {
   symbol = 'AAPL';
@@ -51,7 +50,7 @@ export class StockCardComponent {
   getFormattedChange(): string {
     // Should return "+2.34" for positive, "-2.34" for negative
     // Currently always returns positive format
-    const sign = '+';
+    const sign = this.change > 0 ? '+' : '';
     return `${sign}${this.change.toFixed(2)}`;
   }
 }

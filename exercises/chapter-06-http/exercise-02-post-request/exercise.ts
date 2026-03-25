@@ -4,8 +4,8 @@
  * Create a service with HTTP mutation methods.
  */
 
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 export interface WatchlistItem {
@@ -30,9 +30,13 @@ export interface UpdateResponse {
 }
 
 // TODO: Add @Injectable decorator
+@Injectable({
+  providedIn: 'root',
+})
 export class WatchlistService {
   // TODO: Inject HttpClient
   // private http = inject(HttpClient);
+  private http = inject(HttpClient);
 
   private readonly API_URL = '/api/watchlist';
 
@@ -42,7 +46,7 @@ export class WatchlistService {
   addToWatchlist(symbol: string): Observable<AddResponse> {
     // Your code here
     // return this.http.post<AddResponse>(this.API_URL, { symbol });
-    throw new Error('Not implemented');
+    return this.http.post<AddResponse>(this.API_URL, { symbol });
   }
 
   // TODO: Implement removeFromWatchlist
@@ -51,7 +55,8 @@ export class WatchlistService {
   removeFromWatchlist(symbol: string): Observable<DeleteResponse> {
     // Your code here
     // Hint: use template literal for URL with symbol
-    throw new Error('Not implemented');
+    // return this.http.delete<DeleteResponse>(`${this.API_URL}/${symbol}`);
+    return this.http.delete<DeleteResponse>(`${this.API_URL}/${symbol}`);
   }
 
   // TODO: Implement updateNotes
@@ -59,6 +64,6 @@ export class WatchlistService {
   // Returns Observable<UpdateResponse>
   updateNotes(symbol: string, notes: string): Observable<UpdateResponse> {
     // Your code here
-    throw new Error('Not implemented');
+    return this.http.put<UpdateResponse>(`${this.API_URL}/${symbol}`, { notes });
   }
 }

@@ -1,8 +1,8 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { StockQuoteComponent, Stock } from './exercise';
-import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { Stock, StockQuoteComponent } from './exercise';
 
 describe('Exercise 1: httpResource - StockQuote', () => {
   let component: StockQuoteComponent;
@@ -50,12 +50,14 @@ describe('Exercise 1: httpResource - StockQuote', () => {
   describe('Template states', () => {
     it('should show loading state when isLoading is true', () => {
       // Set loading state manually for template test
-      (component.stocksResource.isLoading as any).set?.(true) ||
-        ((component.stocksResource as any).isLoading = () => true);
+      component.stocksResource.isLoading.set?.(true) ||
+        (component.stocksResource.isLoading = () => true);
       fixture.detectChanges();
 
       const element = fixture.nativeElement;
-      expect(element.querySelector('.loading') || element.textContent.includes('Loading')).toBeTruthy();
+      expect(
+        element.querySelector('.loading') || element.textContent.includes('Loading'),
+      ).toBeTruthy();
     });
 
     it('should show stock list when data is loaded', () => {

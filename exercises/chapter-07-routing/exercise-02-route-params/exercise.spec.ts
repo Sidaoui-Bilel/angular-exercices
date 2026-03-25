@@ -1,7 +1,7 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { StockDetailComponent, STOCKS } from './exercise';
-import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { StockDetailComponent, STOCKS } from './exercise';
 
 describe('Exercise 2: Route Parameters - StockDetail', () => {
   let component: StockDetailComponent;
@@ -15,6 +15,9 @@ describe('Exercise 2: Route Parameters - StockDetail', () => {
 
     fixture = TestBed.createComponent(StockDetailComponent);
     component = fixture.componentInstance;
+
+    fixture.componentRef.setInput('symbol', 'AAPL'); // Set default symbol for testing
+    fixture.detectChanges();
   });
 
   describe('Component structure', () => {
@@ -93,7 +96,8 @@ describe('Exercise 2: Route Parameters - StockDetail', () => {
       fixture.detectChanges();
 
       const element = fixture.nativeElement;
-      const backLink = element.querySelector('a[routerLink]') || element.querySelector('.back-link');
+      const backLink =
+        element.querySelector('a[routerLink]') || element.querySelector('.back-link');
       expect(backLink || element.textContent.toLowerCase().includes('back')).toBeTruthy();
     });
   });
